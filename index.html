@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tools Demo — Margarita Gutnik</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --card: #FFFFFF;
+    --text: #1A1A18;
+    --muted: #6B6B65;
+    --accent: #2D5A3D;
+    --accent-light: #EAF2EC;
+    --accent2: #C17B2F;
+    --border: rgba(0,0,0,0.08);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  header {
+    padding: 3rem 2rem 2rem;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 480px;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-bar {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .contact-bar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .contact-bar a:hover { text-decoration: underline; }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    max-width: 760px;
+    margin: 0 auto 2.5rem;
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .tool-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .tool-header {
+    padding: 1.5rem 1.75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .tool-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .tool-icon.amber { background: #FDF3E7; }
+
+  .tool-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+  }
+
+  .tool-desc {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .tool-body {
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  input, textarea, select {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+  }
+
+  textarea { resize: vertical; min-height: 80px; }
+
+  .pill-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 5px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  .pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .pill.active-amber {
+    background: var(--accent2);
+    border-color: var(--accent2);
+    color: white;
+  }
+
+  .generate-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-radius: 100px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.15s, transform 0.1s;
+    align-self: flex-start;
+    width: 100%;
+  }
+
+  .generate-btn:hover { opacity: 0.88; }
+  .generate-btn:active { transform: scale(0.98); }
+  .generate-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .generate-btn.amber { background: var(--accent2); }
+
+  .result-area {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 0.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .result-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .result-label span {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .copy-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .result-box {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 16px;
+    white-space: pre-wrap;
+    border: 1px solid var(--border);
+  }
+
+  .quick-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .quick-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .quick-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinning { display: inline-block; animation: spin 0.8s linear infinite; }
+
+  @media (max-width: 540px) {
+    .field-row { grid-template-columns: 1fr; }
+    header, main { padding-left: 1.25rem; padding-right: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">AI tools by Margarita Gutnik</p>
+  <h1>Save hours every week<br>with <em>smart automation</em></h1>
+  <p class="subtitle">Two free tools to show you what AI can do for your business. No signup needed — just try it.</p>
+  <div class="contact-bar">
+    <span>Want a custom setup for your business?</span>
+    <a href="mailto:mp.gutnik@gmail.com">mp.gutnik@gmail.com</a>
+    <a href="https://linkedin.com/in/margarita-gutnik-2195b9305" target="_blank">LinkedIn</a>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<main>
+
+  <!-- TOOL 1: EMAIL RESPONDER -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-icon">✉️</div>
+      <div>
+        <p class="tool-title">Customer email responder</p>
+        <p class="tool-desc">Paste any complaint or enquiry → get a professional reply in seconds</p>
+      </div>
+    </div>
+    <div class="tool-body">
+
+      <div class="field">
+        <label>Business type</label>
+        <div class="pill-group" id="type-group">
+          <button class="pill active" onclick="setPill(this,'type-group','restaurant')" data-val="restaurant">Restaurant</button>
+          <button class="pill" onclick="setPill(this,'type-group','online shop')" data-val="online shop">Online shop</button>
+          <button class="pill" onclick="setPill(this,'type-group','service agency')" data-val="service agency">Agency</button>
+          <button class="pill" onclick="setPill(this,'type-group','hotel')" data-val="hotel">Hotel</button>
+          <button class="pill" onclick="setPill(this,'type-group','business')" data-val="business">Other</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Reply tone</label>
+        <div class="pill-group" id="tone-group">
+          <button class="pill active" onclick="setPill(this,'tone-group','professional and formal')" data-val="professional and formal">Formal</button>
+          <button class="pill" onclick="setPill(this,'tone-group','warm and friendly')" data-val="warm and friendly">Friendly</button>
+          <button class="pill" onclick="setPill(this,'tone-group','deeply empathetic')" data-val="deeply empathetic">Empathetic</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Customer message</label>
+        <textarea id="complaint" placeholder="Paste the customer complaint or enquiry here..."></textarea>
+      </div>
+
+      <button class="generate-btn" onclick="generateEmail()" id="emailBtn">
+        ✦ Generate reply
+      </button>
+
+      <div class="result-area" id="email-result">
+        <div class="result-label">
+          <span>Generated reply</span>
+          <button class="copy-btn" onclick="copyText('email-box')">Copy</button>
+        </div>
+        <div class="result-box" id="email-box"></div>
+        <div class="quick-actions">
+          <button class="quick-btn" onclick="refine('email','Make the reply shorter, maximum 3 sentences.')">Shorter</button>
+          <button class="quick-btn" onclick="refine('email','Offer a specific discount or compensation.')">Add offer</button>
+          <button class="quick-btn" onclick="refine('email','Translate the reply to German.')">Auf Deutsch</button>
+          <button class="quick-btn" onclick="refine('email','Make the tone more formal and professional.')">More formal</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOOL 2: PRODUCT DESCRIPTION -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-icon amber">🏷️</div>
+      <div>
+        <p class="tool-title">Product description generator</p>
+        <p class="tool-desc">Enter product details → get a selling description in English, German, or both</p>
+      </div>
+    </div>
+    <div class="tool-body">
+
+      <div class="field-row">
+        <div class="field">
+          <label>Product name</label>
+          <input type="text" id="pname" placeholder="e.g. Leather Weekend Bag">
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <input type="text" id="pcat" placeholder="e.g. Fashion, Electronics">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Key features (one per line)</label>
+        <textarea id="pfeatures" placeholder="Genuine full-grain leather&#10;Fits 15&quot; laptop&#10;Detachable shoulder strap&#10;Available in 3 colors"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Target customer</label>
+        <input type="text" id="ptarget" placeholder="e.g. young professionals, students, outdoor enthusiasts">
+      </div>
+
+      <div class="field">
+        <label>Language</label>
+        <div class="pill-group" id="lang-group">
+          <button class="pill active" onclick="setPill(this,'lang-group','English')" data-val="English">English</button>
+          <button class="pill" onclick="setPill(this,'lang-group','German')" data-val="German">Deutsch</button>
+          <button class="pill" onclick="setPill(this,'lang-group','both English and German')" data-val="both English and German">Both</button>
+        </div>
+      </div>
+
+      <button class="generate-btn amber" onclick="generateProduct()" id="productBtn">
+        ✦ Generate description
+      </button>
+
+      <div class="result-area" id="product-result">
+        <div class="result-label">
+          <span>Generated description</span>
+          <button class="copy-btn" onclick="copyText('product-box')">Copy</button>
+        </div>
+        <div class="result-box" id="product-box"></div>
+        <div class="quick-actions">
+          <button class="quick-btn" onclick="refine('product','Make it shorter and punchier, max 2 sentences.')">Punchier</button>
+          <button class="quick-btn" onclick="refine('product','Give it a premium, luxury feel.')">More premium</button>
+          <button class="quick-btn" onclick="refine('product','Add SEO-friendly keywords naturally.')">Add SEO</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Built by <a href="mailto:mp.gutnik@gmail.com">Margarita Gutnik</a> · Business Informatics, WU Vienna · Want a custom AI tool for your business? <a href="mailto:mp.gutnik@gmail.com">Let's talk</a>
+</footer>
+
+<script>
+const API_KEY = 'YOUR_API_KEY_HERE';
+
+const state = {
+  type: 'restaurant',
+  tone: 'professional and formal',
+  lang: 'English',
+  lastEmail: '',
+  lastProduct: ''
+};
+
+function setPill(btn, groupId, val) {
+  document.getElementById(groupId).querySelectorAll('.pill').forEach(b => {
+    b.classList.remove('active', 'active-amber');
+  });
+  btn.classList.add(groupId === 'lang-group' ? 'active-amber' : 'active');
+  const key = groupId === 'type-group' ? 'type' : groupId === 'tone-group' ? 'tone' : 'lang';
+  state[key] = val;
+}
+
+function copyText(id) {
+  navigator.clipboard.writeText(document.getElementById(id).innerText);
+}
+
+async function callClaude(prompt) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': API_KEY,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-allow-browser': 'true'
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  const data = await res.json();
+  if (!data?.content?.[0]?.text) throw new Error('No response');
+  return data.content[0].text;
+}
+
+function setLoading(btnId, loading) {
+  const btn = document.getElementById(btnId);
+  btn.disabled = loading;
+  btn.innerHTML = loading
+    ? '<span class="spinning">↻</span> Generating...'
+    : btnId === 'emailBtn' ? '✦ Generate reply' : '✦ Generate description';
+}
+
+async function generateEmail() {
+  const complaint = document.getElementById('complaint').value.trim();
+  if (!complaint) { document.getElementById('complaint').focus(); return; }
+
+  setLoading('emailBtn', true);
+  document.getElementById('email-result').style.display = 'none';
+
+  const prompt = `You are a customer service expert writing on behalf of a ${state.type}. A customer sent: "${complaint}". Write a ${state.tone} reply that acknowledges the issue, apologises appropriately, and offers a concrete next step. Email body only, no subject line, under 120 words.`;
+
+  try {
+    const text = await callClaude(prompt);
+    state.lastEmail = text;
+    document.getElementById('email-box').textContent = text;
+    document.getElementById('email-result').style.display = 'flex';
+  } catch(e) {
+    alert('Something went wrong. Check your API key and try again.');
+  }
+  setLoading('emailBtn', false);
+}
+
+async function generateProduct() {
+  const name = document.getElementById('pname').value.trim();
+  const features = document.getElementById('pfeatures').value.trim();
+  if (!name || !features) {
+    if (!name) document.getElementById('pname').focus();
+    else document.getElementById('pfeatures').focus();
+    return;
+  }
+
+  setLoading('productBtn', true);
+  document.getElementById('product-result').style.display = 'none';
+
+  const cat = document.getElementById('pcat').value.trim() || 'General';
+  const target = document.getElementById('ptarget').value.trim() || 'general audience';
+
+  const prompt = `Write a compelling product description in ${state.lang} for an online shop. Product: ${name}. Category: ${cat}. Features: ${features}. Target customer: ${target}. Requirements: engaging hook, highlight top 3 benefits (not features), subtle call to action, 80-120 words, flowing prose no bullet points.${state.lang === 'both English and German' ? ' Write English first, then blank line, then "Deutsche Version:" followed by German.' : ''}`;
+
+  try {
+    const text = await callClaude(prompt);
+    state.lastProduct = text;
+    document.getElementById('product-box').textContent = text;
+    document.getElementById('product-result').style.display = 'flex';
+  } catch(e) {
+    alert('Something went wrong. Check your API key and try again.');
+  }
+  setLoading('productBtn', false);
+}
+
+async function refine(tool, instruction) {
+  const original = tool === 'email' ? state.lastEmail : state.lastProduct;
+  if (!original) return;
+
+  const boxId = tool + '-box';
+  document.getElementById(boxId).textContent = 'Refining...';
+
+  try {
+    const text = await callClaude(`Here is a text:\n\n"${original}"\n\nInstruction: ${instruction}\n\nReturn only the revised text, nothing else.`);
+    if (tool === 'email') state.lastEmail = text;
+    else state.lastProduct = text;
+    document.getElementById(boxId).textContent = text;
+  } catch(e) {
+    document.getElementById(boxId).textContent = original;
+  }
+}
+</script>
+</body>
+</html>
